@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk noya ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- 1. Halaman Password Tanggal Spesial (tanpa clue) -->
+    <section class="letter-card password-card is-active" id="passwordView" aria-label="Kunci tanggal spesial">
+      <div class="tape tape-top-left" aria-hidden="true"></div>
+      <div class="tape tape-top-right tape-pink" aria-hidden="true"></div>
+
+      <div class="letter-meta">
+        <span class="easter-note">kunci tanggal</span>
+        <span class="doodle-tag" aria-hidden="true">♡ ✦</span>
+      </div>
+
+      <header class="letter-header">
+        <h1 class="greeting">Masukkan tanggal spesial</h1>
+      </header>
+
+      <form class="password-form" id="passwordForm" autocomplete="off">
+        <label class="password-label" for="passwordInput">Tanggal spesial</label>
+        <input
+          type="text"
+          id="passwordInput"
+          class="password-input"
+          placeholder="Masukan disini bey"
+          required
+        />
+        <button type="submit" class="btn btn-yes btn-unlock">
+          🔓 Buka Kunci
+        </button>
+        <p class="password-feedback" id="passwordFeedback" aria-live="polite"></p>
+      </form>
+
+      <footer class="card-footer">
+        <span>untuk noya</span>
+        <span>kode tanggal rahasia</span>
+      </footer>
+    </section>
+
+    <!-- 2. Halaman Mini Game Gacha (Muncul setelah password terbuka) -->
+    <section class="letter-card gacha-card" id="gachaView" aria-label="Mini game gacha" hidden>
+      <div class="tape tape-top-left tape-green" aria-hidden="true"></div>
+      <div class="tape tape-top-right tape-pink" aria-hidden="true"></div>
+
+      <div class="letter-meta">
+        <span class="easter-note" id="roundIndicator">Mini game</span>
+        <span class="doodle-tag" aria-hidden="true">✿ ♡</span>
+      </div>
+
+      <div class="music-bar">
+        <button type="button" class="btn-music" id="musicBtn" aria-pressed="false">
+          🎵 Putar Lagu
+        </button>
+        <span class="music-label" id="musicStatus">Lagu latar: lagu.mp3</span>
+      </div>
+
+      <!-- Konfirmasi sebelum mulai minigame: jawaban hanya 1 (IYA) -->
+      <div class="minigame-prompt" id="minigamePrompt">
+        <h2 class="minigame-prompt-title">Mau main minigame ga?</h2>
+        <button type="button" class="btn btn-yes btn-iya" id="confirmMinigameBtn">
+          IYA
+        </button>
+      </div>
+
+      <!-- Area Gacha (muncul setelah klik IYA) -->
+      <section class="gacha-box" id="gachaPlayArea" aria-label="Mini game gacha" hidden>
+        <div class="gacha-header">
+          <span class="sticky-badge">Mini Game</span>
+          <h2 class="gacha-title">Gacha Cinta</h2>
+        </div>
+        <p class="gacha-desc" id="gachaDesc">
+          Samakan 3 gulungannya untuk melihat pesannya.
+        </p>
+
+        <div class="slot-machine" role="group" aria-label="Gulungan gacha">
+          <div class="slot-reel" id="reel1">💚</div>
+          <div class="slot-reel" id="reel2">💗</div>
+          <div class="slot-reel" id="reel3">✨</div>
+        </div>
+
+        <button type="button" class="btn btn-gacha" id="spinBtn">
+          🎲 Putar Gacha
+        </button>
+
+        <div class="gacha-result" id="gachaResult" aria-live="polite">
+          Klik tombol di atas untuk mulai memutar.
+        </div>
+      </section>
+
+      <footer class="card-footer">
+        <span>untuk noya</span>
+        <span>dibuat khusus buat noya ♡</span>
+      </footer>
+    </section>
+
+    <!-- 3. Halaman Utama / Bagian Nembak -->
+    <section class="letter-card" id="letterView" aria-label="Surat untuk noya" hidden>
+      <div class="tape tape-top-left" aria-hidden="true"></div>
+      <div class="tape tape-top-right" aria-hidden="true"></div>
+
+      <div class="letter-meta">
+        <span class="easter-note" title="Catatan kecil">08 11 2026</span>
+        <span class="doodle-tag" aria-hidden="true">✿ ♡</span>
+      </div>
+
+      <header class="letter-header">
+        <h1 class="greeting" id="greetingText">Hai, noya...</h1>
+        <div class="lines-stack" id="introLines">
+          <p class="writing-line" data-delay="350">Ada satu hal kecil yang pengin aku tanyain dari tadi.</p>
+          <p class="writing-line" data-delay="1250">Sejak obrolan kita jalan terus, hariku jadi lebih seru.</p>
+          <p class="writing-line" data-delay="2150">Aku pengin nanya sesuatu yang penting buat kita berdua.</p>
+        </div>
+      </header>
+
+      <div class="squiggle-divider" aria-hidden="true">
+        <svg viewBox="0 0 220 14" fill="none">
+          <path d="M2 8C16 2 30 13 44 7C58 1 72 13 86 7C100 1 114 13 128 7C142 1 156 13 170 7C184 1 198 13 218 6" stroke="#d48c9c" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="question-block">
+        <p class="main-question">Kamu mau ga jadi pacar akuuu?</p>
+        <p class="tiny-hint">Coba jawab pelan-pelan ya noya...</p>
+      </div>
+
+      <div class="choice-arena" id="choiceArena">
+        <button type="button" class="btn btn-yes" id="yesBtn">
+          ❤️ Mau
+        </button>
+        <button type="button" class="btn btn-no" id="noBtn">
+          🙈 Ga Mau
+        </button>
+      </div>
+
+      <footer class="card-footer">
+        <span>untuk noya</span>
+        <span>dibuat khusus buat noya ♡</span>
+      </footer>
+    </section>
+
+    <!-- 4. Halaman Celebration -->
+    <section class="letter-card celebration-card" id="celebrationView" aria-label="Halaman celebration" hidden>
+      <div class="tape tape-top-left tape-green" aria-hidden="true"></div>
+      <div class="tape tape-top-right tape-pink" aria-hidden="true"></div>
+
+      <div class="letter-meta">
+        <span class="easter-note">untuk noya</span>
+        <span class="doodle-tag" aria-hidden="true">✦ 08 11 2026</span>
+      </div>
+
+      <div class="celebration-head">
+        <h2 class="yay-heading">YEAYYY ❤️</h2>
+        <p class="sub-celebration">Noya akhirnya bilang mau 🥹</p>
+      </div>
+
+      <article class="love-letter-body">
+        <p class="promise-text">
+          Makasih ya udah mau nerima aku. Aku janji bakal selalu berusaha bikin kamu bahagia dan sebisa mungkin nggak bikin kamu sedih. Ayo kita jalani bareng-bareng terus yaaaaa
+        </p>
+        <p class="closing-line">Untuk noya ❤️</p>
+      </article>
+
+      <div class="celebration-actions">
+        <a
+          class="btn btn-yes btn-wa"
+          id="sendWaBtn"
+          href="https://wa.me/?text=Aku%20bilang%20mau%20%E2%9D%A4%EF%B8%8F"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 Kirim Jawaban ke WA
+        </a>
+        <button type="button" class="btn-restart" id="restartBtn">
+          Baca lagi dari awal ↺
+        </button>
+      </div>
+
+      <footer class="card-footer">
+        <span>untuk noya</span>
+        <span>dibuat khusus buat noya ♡</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Pop-up menuju bagian nembak -->
+  <div class="popup-backdrop" id="nextPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+    <div class="popup-card">
+      <span class="sticky-badge">Selesai</span>
+      <h3 class="popup-title" id="popupTitle">Ada satu hal yang mau ditanyain...</h3>
+      <p class="popup-text">
+        Mini game sudah selesai. Lanjut ke halaman berikutnya buat lihat pertanyaannya?
+      </p>
+      <button type="button" class="btn btn-yes popup-btn" id="goToShootBtn">
+        💌 Lanjut ke Bagian Nembak
+      </button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="lagu.mp3" loop preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
